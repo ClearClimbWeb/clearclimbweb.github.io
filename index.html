@@ -115,6 +115,19 @@
     .m .project .browser { clip-path: inset(0 0 100% 0 round 10px); }
     @media (prefers-reduced-motion: reduce) { .progress { display: none; } }
 
+
+    /* FAQ */
+    .faq { padding: var(--space) 0; }
+    .faq-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+    .qs { border-top: 1px solid var(--ink); }
+    .q { border-bottom: 1px solid var(--rule); }
+    .q summary { list-style: none; cursor: pointer; padding: 22px 40px 22px 0; font-family: var(--head); font-weight: 700; font-size: 1.2rem; position: relative; min-height: 44px; }
+    .q summary::-webkit-details-marker { display: none; }
+    .q summary::after { content: "+"; position: absolute; right: 4px; top: 18px; font-size: 1.6rem; font-weight: 500; transition: transform .2s; }
+    .q[open] summary::after { transform: rotate(45deg); }
+    .q p { color: var(--muted); padding: 0 40px 24px 0; font-size: 1.05rem; }
+    @media (max-width: 900px) { .faq-grid { grid-template-columns: 1fr; } }
+
     /* Hero */
     .hero { padding: clamp(40px, 6vw, 88px) 0 var(--space); }
     .hero-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
@@ -232,7 +245,7 @@
 
     /* Footer */
     footer { background: var(--ink); color: #a9a69d; padding: 56px 0 32px; font-size: 0.95rem; }
-    .foot { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+    .foot { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
     footer .brand { color: #fff; margin-bottom: 12px; }
     footer .brand em { color: inherit; }
     footer h3 { color: #fff; font-family: var(--head); font-size: 1rem; margin-bottom: 12px; }
@@ -291,6 +304,7 @@
   <script>
     (function(){var r=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches){r.classList.add('m');addEventListener('load',function(){if(!window.gsap||!window.ScrollTrigger)r.classList.remove('m');});}})();
   </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What do I get with the $399 Starter plan?", "acceptedAnswer": {"@type": "Answer", "text": "Up to 5 pages, a site that works on every phone, a contact form, Google Maps on your page, basic Google setup and 1 round of changes. It's a one-time price with no monthly contract."}}, {"@type": "Question", "name": "How long does it take?", "acceptedAnswer": {"@type": "Answer", "text": "About a week from the first call to a live site. It can take longer if photos or text reach me late, because you provide those unless we agree otherwise."}}, {"@type": "Question", "name": "How does payment work?", "acceptedAnswer": {"@type": "Answer", "text": "Half up front before work begins. The rest is due when the site is finished and before it goes live."}}, {"@type": "Question", "name": "Do I own the site?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Once you've paid in full, you own the final website files and content. Fonts or stock photos from other companies keep their own licenses."}}, {"@type": "Question", "name": "What if I don't like it?", "acceptedAnswer": {"@type": "Answer", "text": "You see the design before anything is built. After the site is finished, I keep making changes at no extra cost until you're happy, within what we agreed at the start."}}, {"@type": "Question", "name": "Is there a monthly fee?", "acceptedAnswer": {"@type": "Answer", "text": "No. The care plan is optional: $25, and you only pay for the months you need changes, a speed check and a security check."}}, {"@type": "Question", "name": "Can you build an online store?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The Pro plan covers online stores with checkout and product pages. Stores are priced by custom quote, because a store with ten products is a different job than one with a few hundred."}}, {"@type": "Question", "name": "What do I need to give you?", "acceptedAnswer": {"@type": "Answer", "text": "Your text, photos and logo. If you don't have a logo or photos yet, tell me and we'll work out what can be done."}}]}</script>
 </head>
 <body>
 
@@ -402,6 +416,16 @@
             <li data-reveal><div class="dot"></div><small>About day 7</small><h3>You're live</h3><p>Your site goes up and I show you how to ask for changes.</p></li>
           </ol>
         </div>
+      </div>
+    </section>
+
+    <section class="faq" id="faq">
+      <div class="wrap faq-grid">
+        <div>
+          <p class="label" data-reveal>Questions</p>
+          <h2 data-reveal>Straight answers before you call.</h2>
+        </div>
+        <div class="qs"><details class="q" data-reveal><summary>What do I get with the $399 Starter plan?</summary><p>Up to 5 pages, a site that works on every phone, a contact form, Google Maps on your page, basic Google setup and 1 round of changes. It's a one-time price with no monthly contract.</p></details><details class="q" data-reveal><summary>How long does it take?</summary><p>About a week from the first call to a live site. It can take longer if photos or text reach me late, because you provide those unless we agree otherwise.</p></details><details class="q" data-reveal><summary>How does payment work?</summary><p>Half up front before work begins. The rest is due when the site is finished and before it goes live.</p></details><details class="q" data-reveal><summary>Do I own the site?</summary><p>Yes. Once you've paid in full, you own the final website files and content. Fonts or stock photos from other companies keep their own licenses.</p></details><details class="q" data-reveal><summary>What if I don't like it?</summary><p>You see the design before anything is built. After the site is finished, I keep making changes at no extra cost until you're happy, within what we agreed at the start.</p></details><details class="q" data-reveal><summary>Is there a monthly fee?</summary><p>No. The care plan is optional: $25, and you only pay for the months you need changes, a speed check and a security check.</p></details><details class="q" data-reveal><summary>Can you build an online store?</summary><p>Yes. The Pro plan covers online stores with checkout and product pages. Stores are priced by custom quote, because a store with ten products is a different job than one with a few hundred.</p></details><details class="q" data-reveal><summary>What do I need to give you?</summary><p>Your text, photos and logo. If you don't have a logo or photos yet, tell me and we'll work out what can be done.</p></details></div>
       </div>
     </section>
 
@@ -553,7 +577,11 @@
         </div>
         <div>
           <h3>Site</h3>
-          <ul><li><a href="#work">Sample work</a></li><li><a href="#prices">Prices</a></li><li><a href="#process">How it works</a></li><li><a href="review.html">Leave a review</a></li></ul>
+          <ul><li><a href="#work">Sample work</a></li><li><a href="#prices">Prices</a></li><li><a href="#process">How it works</a></li><li><a href="#faq">Questions</a></li><li><a href="review.html">Leave a review</a></li></ul>
+        </div>
+        <div>
+          <h3>Websites for</h3>
+          <ul><li><a href="websites-for-landscapers.html">Landscapers</a></li><li><a href="websites-for-ac-repair.html">AC repair</a></li><li><a href="websites-for-restaurants.html">Restaurants</a></li></ul>
         </div>
         <div>
           <h3>Reach me</h3>
