@@ -92,7 +92,7 @@
     .browser { background: #fff; border-radius: 10px; box-shadow: 0 30px 60px -30px rgba(20,20,20,.35), 0 0 0 1px rgba(20,20,20,.08); overflow: hidden; }
     .browser-bar { height: 30px; display: flex; align-items: center; gap: 6px; padding: 0 12px; background: #efede6; border-bottom: 1px solid #e2ded2; }
     .browser-bar i { width: 9px; height: 9px; border-radius: 50%; background: #d4d0c4; }
-    .browser-bar span { margin-left: 10px; font-size: 11px; color: #8a877e; background: #fff; border-radius: 4px; padding: 2px 10px; flex: 1; max-width: 260px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .browser-bar span { margin-left: 10px; font-size: 11px; color: #6b685f; background: #fff; border-radius: 4px; padding: 2px 10px; flex: 1; max-width: 260px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .screen { position: relative; overflow: hidden; background: var(--paper-2); }
     .screen img { display: block; width: 100%; height: auto; }
     .phone { background: #141414; border-radius: 30px; padding: 9px; box-shadow: 0 30px 50px -24px rgba(20,20,20,.5); }
@@ -235,7 +235,7 @@
     .foot { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
     footer .brand { color: #fff; margin-bottom: 12px; }
     footer .brand em { color: inherit; }
-    footer h4 { color: #fff; font-family: var(--head); font-size: 1rem; margin-bottom: 12px; }
+    footer h3 { color: #fff; font-family: var(--head); font-size: 1rem; margin-bottom: 12px; }
     footer ul { list-style: none; }
     footer li { margin-bottom: 8px; }
     footer a { text-decoration: none; }
@@ -312,7 +312,7 @@
         <li><a href="#contact">Contact</a></li>
       </ul>
       <div class="nav-end">
-        <a href="tel:+19547039683" class="btn btn-ink nav-call"><svg class="icon"><use href="#i-phone"/></svg><span class="t">(954) 703-9683</span></a>
+        <a href="tel:+19547039683" class="btn btn-ink nav-call" aria-label="Call (954) 703-9683"><svg class="icon"><use href="#i-phone"/></svg><span class="t">(954) 703-9683</span></a>
         <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
       </div>
     </div>
@@ -333,7 +333,7 @@
             </div>
           </div>
           <div class="hero-art">
-            <a class="browser" href="#work" aria-label="See the sample sites" style="display:block;text-decoration:none">
+            <a class="browser" href="#work" aria-label="coontie-landscapes · sample. See the sample sites" style="display:block;text-decoration:none">
               <div class="browser-bar"><i></i><i></i><i></i><span>coontie-landscapes · sample</span></div>
               <div class="screen"><img src="assets/landscaping-desktop.webp" width="1280" height="800" alt="Sample landscaper website with a garden photo and a call button" fetchpriority="high" /></div>
             </a>
@@ -435,7 +435,7 @@
         </div>
 
         <article class="project">
-          <a class="shot" href="samples/landscaping/" aria-label="Open the landscaping sample site">
+          <a class="shot" href="samples/landscaping/" aria-label="coontie-landscapes · sample. Open the landscaping sample site">
             <div class="browser">
               <div class="browser-bar"><i></i><i></i><i></i><span>coontie-landscapes · sample</span></div>
               <div class="screen"><img src="assets/landscaping-desktop.webp" width="1280" height="800" alt="Sample landscaper website: garden photo, prices and a call button" loading="lazy" /></div>
@@ -454,7 +454,7 @@
         </article>
 
         <article class="project flip">
-          <a class="shot" href="samples/restaurant/" aria-label="Open the restaurant sample site">
+          <a class="shot" href="samples/restaurant/" aria-label="ninth-pier · sample. Open the restaurant sample site">
             <div class="browser">
               <div class="browser-bar"><i></i><i></i><i></i><span>ninth-pier · sample</span></div>
               <div class="screen"><img src="assets/restaurant-desktop.webp" width="1280" height="800" alt="Sample fish shack website: big headline, menu and a call to order button" loading="lazy" /></div>
@@ -473,7 +473,7 @@
         </article>
 
         <article class="project">
-          <a class="shot" href="samples/hvac/" aria-label="Open the AC repair sample site">
+          <a class="shot" href="samples/hvac/" aria-label="northbound-air · sample. Open the AC repair sample site">
             <div class="browser">
               <div class="browser-bar"><i></i><i></i><i></i><span>northbound-air · sample</span></div>
               <div class="screen"><img src="assets/hvac-desktop.webp" width="1280" height="800" alt="Sample AC repair website: upfront price list and a large phone number" loading="lazy" /></div>
@@ -552,11 +552,11 @@
           <p>Websites for Florida small businesses. From $399.</p>
         </div>
         <div>
-          <h4>Site</h4>
+          <h3>Site</h3>
           <ul><li><a href="#work">Sample work</a></li><li><a href="#prices">Prices</a></li><li><a href="#process">How it works</a></li><li><a href="review.html">Leave a review</a></li></ul>
         </div>
         <div>
-          <h4>Reach me</h4>
+          <h3>Reach me</h3>
           <ul><li><a href="tel:+19547039683">(954) 703-9683</a></li><li><a href="mailto:reelhunter24@gmail.com">reelhunter24@gmail.com</a></li><li><a href="#contact">Free quote</a></li></ul>
         </div>
       </div>
@@ -602,22 +602,33 @@
     });
   </script>
 
-  <!-- Chat assistant (MyChatBot) -->
-  <link rel="stylesheet" href="https://storage.googleapis.com/mychatbot-widget-assets/v1/style.css" />
-  <script src="https://storage.googleapis.com/mychatbot-widget-assets/v1/widget.js"></script>
+  <!-- Chat assistant (MyChatBot): loaded after the page is ready so it never slows the first view -->
   <div id="my-chat-widget-container"></div>
   <script>
-    MyChatBot.mount('#my-chat-widget-container', {
-      account_id: "9fd5c7e4-4a4f-44eb-ac74-d5fc33c3d401",
-      widget_id: "main-site",
-      api_url: 'https://api.mychatbot.app',
-      assistant_name: "Clearclimbweb Assistant",
-      color: "#141414",
-      lang: 'en',
-      ad_widget_title: '',
-      ad_widget_description: '',
-      ad_popup_messages: []
-    });
+    (function () {
+      var started = false;
+      function start() {
+        if (started) return; started = true;
+        var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://storage.googleapis.com/mychatbot-widget-assets/v1/style.css'; document.head.appendChild(l);
+        var j = document.createElement('script'); j.src = 'https://storage.googleapis.com/mychatbot-widget-assets/v1/widget.js'; j.async = true;
+        j.onload = function () {
+          MyChatBot.mount('#my-chat-widget-container', {
+            account_id: "9fd5c7e4-4a4f-44eb-ac74-d5fc33c3d401",
+            widget_id: "main-site",
+            api_url: 'https://api.mychatbot.app',
+            assistant_name: "Clearclimbweb Assistant",
+            color: "#141414",
+            lang: 'en',
+            ad_widget_title: '',
+            ad_widget_description: '',
+            ad_popup_messages: []
+          });
+        };
+        document.body.appendChild(j);
+      }
+      ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (e) { addEventListener(e, start, { once: true, passive: true }); });
+      addEventListener('load', function () { setTimeout(start, 6000); });
+    })();
   </script>
 </body>
 </html>
