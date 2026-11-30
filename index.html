@@ -630,33 +630,6 @@
     });
   </script>
 
-  <!-- Chat assistant (MyChatBot): loaded after the page is ready so it never slows the first view -->
-  <div id="my-chat-widget-container"></div>
-  <script>
-    (function () {
-      var started = false;
-      function start() {
-        if (started) return; started = true;
-        var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://storage.googleapis.com/mychatbot-widget-assets/v1/style.css'; document.head.appendChild(l);
-        var j = document.createElement('script'); j.src = 'https://storage.googleapis.com/mychatbot-widget-assets/v1/widget.js'; j.async = true;
-        j.onload = function () {
-          MyChatBot.mount('#my-chat-widget-container', {
-            account_id: "9fd5c7e4-4a4f-44eb-ac74-d5fc33c3d401",
-            widget_id: "main-site",
-            api_url: 'https://api.mychatbot.app',
-            assistant_name: "Clearclimbweb Assistant",
-            color: "#141414",
-            lang: 'en',
-            ad_widget_title: '',
-            ad_widget_description: '',
-            ad_popup_messages: []
-          });
-        };
-        document.body.appendChild(j);
-      }
-      ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (e) { addEventListener(e, start, { once: true, passive: true }); });
-      addEventListener('load', function () { setTimeout(start, 6000); });
-    })();
-  </script>
+  <script src="assets/help.js" defer></script>
 </body>
 </html>
