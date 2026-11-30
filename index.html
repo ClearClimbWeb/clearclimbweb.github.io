@@ -98,6 +98,23 @@
     .phone { background: #141414; border-radius: 30px; padding: 9px; box-shadow: 0 30px 50px -24px rgba(20,20,20,.5); }
     .phone .screen { border-radius: 22px; }
 
+
+    /* Motion (only when JS is running and reduced motion is off) */
+    .hero .stats { position: relative; border-top: 0; }
+    .stats::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: var(--ink); transform-origin: 0 50%; transform: scaleX(var(--line, 1)); }
+    .progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; background: var(--ink); transform: scaleX(0); transform-origin: 0 50%; z-index: 60; pointer-events: none; }
+    .m .hero h1 { visibility: hidden; }
+    .m.m-ready .hero h1 { visibility: visible; }
+    .hero h1 .w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 .04em .14em; margin: 0 -.04em -.14em; }
+    .hero h1 .wi { display: inline-block; will-change: transform; }
+    .m .hero h1 .mark-off { text-decoration: none; }
+    .m .hero h1 .wi.mk { --u: 0%; background: linear-gradient(var(--ink), var(--ink)) 0 100% / var(--u) .06em no-repeat; padding-bottom: .04em; }
+    .m .hero .label, .m .hero .lede, .m .hero-actions, .m .hero-art .browser, .m .hero-art .phone, .m .hero-art .caption, .m .stats div { opacity: 0; }
+    .m .stats { --line: 0; }
+    .m [data-reveal] { opacity: 0; transform: translateY(32px); }
+    .m .project .browser { clip-path: inset(0 0 100% 0 round 10px); }
+    @media (prefers-reduced-motion: reduce) { .progress { display: none; } }
+
     /* Hero */
     .hero { padding: clamp(40px, 6vw, 88px) 0 var(--space); }
     .hero-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
@@ -267,6 +284,9 @@
       *, *::before, *::after { transition: none !important; animation: none !important; }
     }
   </style>
+  <script>
+    (function(){var r=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches){r.classList.add('m');addEventListener('load',function(){if(!window.gsap||!window.ScrollTrigger)r.classList.remove('m');});}})();
+  </script>
 </head>
 <body>
 
@@ -330,23 +350,23 @@
       <div class="wrap">
         <div class="prices-head">
           <div>
-            <p class="label">Prices</p>
-            <h2>Clear prices, paid once. No monthly contract.</h2>
+            <p class="label" data-reveal>Prices</p>
+            <h2 data-reveal>Clear prices, paid once. No monthly contract.</h2>
           </div>
           <p>Every plan includes a custom design, a site that works on every phone, and basic Google setup. Half up front, the rest when you're happy.</p>
         </div>
 
-        <div class="plan">
+        <div class="plan" data-reveal>
           <div><h3>Starter</h3><p class="for">For getting found and getting calls.</p></div>
           <ul><li>Up to 5 pages</li><li>Works on every phone</li><li>Basic Google setup</li><li>Contact form</li><li>Google Maps on your page</li><li>1 round of changes</li></ul>
           <div class="cost"><strong>$399</strong><span>one time</span><a href="#contact" class="btn btn-line" data-plan="Starter Website ($399)">Choose Starter</a></div>
         </div>
-        <div class="plan">
+        <div class="plan" data-reveal>
           <div><span class="pick">Most picked</span><h3>Growth</h3><p class="for">For more calls from Google.</p></div>
           <ul><li>Up to 10 pages</li><li>Custom design and branding</li><li>Full Google (SEO) setup</li><li>Service-area or blog pages</li><li>Quote request forms</li><li>Speed tuning</li><li>3 rounds of changes</li></ul>
           <div class="cost"><strong>$499</strong><span>one time</span><a href="#contact" class="btn btn-ink" data-plan="Growth Website ($499)">Choose Growth</a></div>
         </div>
-        <div class="plan">
+        <div class="plan" data-reveal>
           <div><h3>Pro / Online store</h3><p class="for">For selling online.</p></div>
           <ul><li>Unlimited pages</li><li>Online store with checkout</li><li>Product pages</li><li>Email marketing setup</li><li>Analytics dashboard</li><li>Priority support</li><li>Unlimited changes</li></ul>
           <div class="cost"><strong class="quote">Custom</strong><span>quote, priced to your store</span><a href="#contact" class="btn btn-line" data-plan="Online store (custom quote)">Get a quote</a></div>
@@ -367,15 +387,15 @@
 
     <section class="process" id="process">
       <div class="wrap">
-        <p class="label">How it works</p>
-        <h2>From a 10-minute call to a live site in about a week.</h2>
+        <p class="label" data-reveal>How it works</p>
+        <h2 data-reveal>From a 10-minute call to a live site in about a week.</h2>
         <div class="route">
           <svg class="path" viewBox="0 0 1000 150" preserveAspectRatio="none" aria-hidden="true"><path d="M8 130 C 140 130, 180 92, 262 92 S 390 52, 515 52 S 650 12, 770 12" fill="none" stroke="#a3a4a6" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
           <ol class="steps">
-            <li><div class="dot"></div><small>Day 1</small><h3>A quick call</h3><p>Ten minutes about your business, your customers and what you want them to do.</p></li>
-            <li><div class="dot"></div><small>Days 2 to 3</small><h3>You see the design</h3><p>I send your homepage design. Nothing gets built until you say yes.</p></li>
-            <li><div class="dot"></div><small>Days 3 to 6</small><h3>I build it</h3><p>The full site, your contact form, and the setup Google needs to find you.</p></li>
-            <li><div class="dot"></div><small>About day 7</small><h3>You're live</h3><p>Your site goes up and I show you how to ask for changes.</p></li>
+            <li data-reveal><div class="dot"></div><small>Day 1</small><h3>A quick call</h3><p>Ten minutes about your business, your customers and what you want them to do.</p></li>
+            <li data-reveal><div class="dot"></div><small>Days 2 to 3</small><h3>You see the design</h3><p>I send your homepage design. Nothing gets built until you say yes.</p></li>
+            <li data-reveal><div class="dot"></div><small>Days 3 to 6</small><h3>I build it</h3><p>The full site, your contact form, and the setup Google needs to find you.</p></li>
+            <li data-reveal><div class="dot"></div><small>About day 7</small><h3>You're live</h3><p>Your site goes up and I show you how to ask for changes.</p></li>
           </ol>
         </div>
       </div>
@@ -384,17 +404,17 @@
     <section class="about" id="about">
       <div class="wrap about-grid">
         <div>
-          <p class="label">About</p>
-          <h2>One person builds your site, and the same person picks up when you call.</h2>
+          <p class="label" data-reveal>About</p>
+          <h2 data-reveal>One person builds your site, and the same person picks up when you call.</h2>
           <p>I started Clear Climb Web because I kept seeing good Florida businesses that customers couldn't find online. The work was great. The website was missing, or it didn't work on a phone.</p>
           <p>There's no account manager and no handoff. You talk to me from the first call to launch day, and after that too. I'll tell you what your business needs and skip what it doesn't.</p>
         </div>
         <div class="about-side">
           <img src="logo-mark.png" alt="Clear Climb Web logo" width="120" height="120" />
           <ul>
-            <li><strong>A straight answer</strong><span>If the $399 plan is enough, I'll say so.</span></li>
-            <li><strong>You approve first</strong><span>You see the design before anything is built.</span></li>
-            <li><strong>You own it</strong><span>Once it's paid for, the site and its files are yours.</span></li>
+            <li data-reveal><strong>A straight answer</strong><span>If the $399 plan is enough, I'll say so.</span></li>
+            <li data-reveal><strong>You approve first</strong><span>You see the design before anything is built.</span></li>
+            <li data-reveal><strong>You own it</strong><span>Once it's paid for, the site and its files are yours.</span></li>
           </ul>
         </div>
       </div>
@@ -404,8 +424,8 @@
       <div class="wrap">
         <div class="work-head">
           <div>
-            <p class="label">Sample work</p>
-            <h2>Three businesses. Three sites that look nothing alike.</h2>
+            <p class="label" data-reveal>Sample work</p>
+            <h2 data-reveal>Three businesses. Three sites that look nothing alike.</h2>
           </div>
           <p>These are sample sites for made-up Florida businesses, built so you can see what I can do. Each one is live: open it on your phone and click around. Yours starts from your business, not from a template.</p>
         </div>
@@ -417,7 +437,7 @@
               <div class="screen"><img src="assets/landscaping-desktop.webp" width="1280" height="800" alt="Sample landscaper website: garden photo, prices and a call button" loading="lazy" /></div>
             </div>
           </a>
-          <div>
+          <div data-reveal>
             <p class="num">01 <span class="tag">Sample · landscaper</span></p>
             <h3>Coontie &amp; Co. Landscapes</h3>
             <p>A Davie landscaper who wants more free yard visits booked. Prices up front, a calm earthy look, and big garden photos that do the selling.</p>
@@ -436,7 +456,7 @@
               <div class="screen"><img src="assets/restaurant-desktop.webp" width="1280" height="800" alt="Sample fish shack website: big headline, menu and a call to order button" loading="lazy" /></div>
             </div>
           </a>
-          <div>
+          <div data-reveal>
             <p class="num">02 <span class="tag">Sample · restaurant</span></p>
             <h3>Ninth Pier fish shack</h3>
             <p>A Lantana fish shack where hungry people need three things fast: the menu, the hours and the phone number. The menu reads like the board on the wall.</p>
@@ -455,7 +475,7 @@
               <div class="screen"><img src="assets/hvac-desktop.webp" width="1280" height="800" alt="Sample AC repair website: upfront price list and a large phone number" loading="lazy" /></div>
             </div>
           </a>
-          <div>
+          <div data-reveal>
             <p class="num">03 <span class="tag">Sample · AC repair</span></p>
             <h3>Northbound Air</h3>
             <p>An AC company where the visitor is sweating and wants a call answered now. A giant phone number, prices on a work ticket, and nothing in the way.</p>
@@ -472,7 +492,7 @@
     <section class="first">
       <div class="wrap">
         <div>
-          <h2>Clear Climb Web is new, and I'm taking on my first clients now.</h2>
+          <h2 data-reveal>Clear Climb Web is new, and I'm taking on my first clients now.</h2>
           <p>First clients get my full attention and, with permission, a spot on this page.</p>
         </div>
         <a href="#contact" class="btn btn-ink">Claim a first-client spot <span class="arrow" aria-hidden="true">→</span></a>
@@ -482,8 +502,8 @@
     <section class="contact" id="contact">
       <div class="wrap contact-grid">
         <div>
-          <p class="label">Contact</p>
-          <h2>Get a free quote.</h2>
+          <p class="label" data-reveal>Contact</p>
+          <h2 data-reveal>Get a free quote.</h2>
           <p class="lede">Call or text, or use the form. I reply within one business day.</p>
           <a class="big-phone" href="tel:+19547039683">(954) 703-9683</a>
           <p class="alt">Email <a href="mailto:reelhunter24@gmail.com">reelhunter24@gmail.com</a><br>Working with businesses across Florida.</p>
@@ -540,6 +560,9 @@
     </div>
   </footer>
 
+  <script src="assets/gsap.min.js" defer></script>
+  <script src="assets/ScrollTrigger.min.js" defer></script>
+  <script src="assets/motion.js" defer></script>
   <script>
     // Mobile menu
     const menuBtn = document.getElementById('menu-btn');
