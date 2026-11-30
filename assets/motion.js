@@ -66,3 +66,20 @@
 
   window.addEventListener('load', function () { ScrollTrigger.refresh(); });
 })();
+
+/* Hero art tilts toward the pointer (mouse and trackpad only) */
+(function () {
+  var root = document.documentElement, art = document.querySelector('.hero-art');
+  if (!art || !root.classList.contains('m') || !window.gsap || !matchMedia('(pointer: fine)').matches) return;
+  art.classList.add('tilt');
+  gsap.set(art, { transformPerspective: 1100 });
+  gsap.set(art.querySelector('.phone'), { z: 70 });
+  var rx = gsap.quickTo(art, 'rotationX', { duration: 0.6, ease: 'power3.out' });
+  var ry = gsap.quickTo(art, 'rotationY', { duration: 0.6, ease: 'power3.out' });
+  document.querySelector('.hero').addEventListener('pointermove', function (e) {
+    var r = art.getBoundingClientRect();
+    var x = (e.clientX - (r.left + r.width / 2)) / innerWidth, y = (e.clientY - (r.top + r.height / 2)) / innerHeight;
+    ry(Math.max(-9, Math.min(9, x * 22))); rx(Math.max(-7, Math.min(7, -y * 16)));
+  });
+  document.querySelector('.hero').addEventListener('pointerleave', function () { rx(0); ry(0); });
+})();
