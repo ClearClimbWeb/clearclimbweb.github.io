@@ -1,65 +1,54 @@
 (function () {
-  var QA = [
-    ['How much does a site cost?', 'Starter is $399 one time (up to 5 pages). Growth is $499 one time (up to 10 pages). Online stores are a custom quote. No monthly bill.'],
-    ['How fast can it go live?', 'About a week once I have your photos and info.'],
-    ['What do I get for $399?', 'Up to 5 pages, works great on phones, basic search setup, a contact form that really sends, a map, and 1 round of changes.'],
-    ['How does payment work?', '50% to start, the rest before it goes live. You own the site once it is paid in full.'],
-    ['Can I try before I pay?', 'Yes. I will make a free homepage mockup so you can see it first. Just ask.'],
-    ['What if I want changes later?', 'Changes are free until you are happy at launch. After that, an optional $25 care plan covers a month of changes. No contract.']
+  var KB = [
+    { k: 'price cost much pay charge rate $ cheap expensive afford quote starter growth plan plans package', a: 'Starter is $399 one time (up to 5 pages). Growth is $499 one time (up to 10 pages). An online store is a custom quote. No monthly bill.' },
+    { k: 'long fast quick time week days live launch ready turnaround when', a: 'Most sites go live in about a week, once I have your photos and info.' },
+    { k: 'include included get what 399 starter pages', a: 'Starter: up to 5 pages, works great on phones, basic Google setup, a contact form that really sends, a map, and 1 round of changes. Growth ($499) goes to 10 pages, custom look, service-area pages and 3 rounds of changes.' },
+    { k: 'deposit payment pay owe own ownership upfront half', a: '50% to start, the rest before it goes live. You own the site once it is paid in full.' },
+    { k: 'mockup sample preview example see try free demo before', a: 'Yes, I will make a free homepage mockup so you can see it before you decide anything. Tap "Free mockup" below, or text me your business name.' },
+    { k: 'change changes edit update maintenance care monthly later after hours photos', a: 'Changes are free until you are happy at launch. After that, the optional care plan is $25 for any month you need changes. No contract.' },
+    { k: 'store shop ecommerce sell products online checkout', a: 'Yes, I build online stores. Those are a custom quote after a quick 10 minute call, since every store is different.' },
+    { k: 'guarantee customers calls leads ranking google seo results sales', a: 'Nobody honest can promise a number of customers. What I can do is build a fast, clear site with your phone number at the top and basic Google setup, so people find you and can call.' },
+    { k: 'where location florida broward miami palm orlando tampa serve area', a: 'I am based in Florida and work with small businesses around the state. I can work with others by phone and email too.' },
+    { k: 'who you evan owner about real person human ai bot', a: 'This chat is an automatic answer box, not a person. I am Evan, a one-person web designer in Florida. Call or text (954) 703-9683 and you get me.' },
+    { k: 'contact call text phone email reach number', a: 'Call or text Evan at (954) 703-9683, or email reelhunter24@gmail.com. Replies are usually the same day.' },
+    { k: 'domain hosting host cost renew', a: 'Hosting is set up for you. If you want your own .com name, I will help you pick and connect it. That name is bought by you at the registrar, usually around $12 a year.' }
   ];
+  var CHIPS = ['How much does it cost?', 'How fast can it go live?', 'Can I see a free mockup?', 'What about changes later?'];
+  var stop = 'whats what will get would could should a an the is are do you i me my to for of it can what how does be in on and or'.split(' ');
+  function words(s) { return s.toLowerCase().replace(/[^a-z0-9$ ]/g, ' ').split(/\s+/).filter(function (w) { return w && stop.indexOf(w) < 0; }); }
+  function answer(q) {
+    var w = words(q), best = null, bs = 0;
+    KB.forEach(function (e) {
+      var ks = e.k.split(' '), s = 0;
+      w.forEach(function (x) { ks.forEach(function (k) { if (k === x || k + 's' === x || x + 's' === k) s++; }); });
+      if (s > bs) { bs = s; best = e; }
+    });
+    return bs ? best.a : null;
+  }
   var css = '#cc-h{position:fixed;right:18px;bottom:18px;z-index:70;font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;color:#111}' +
     '#cc-h button{font:inherit;cursor:pointer}' +
-    '#cc-t{background:#111;color:#fff;border:2px solid #111;border-radius:999px;padding:12px 20px;font-weight:700;box-shadow:0 6px 24px rgba(0,0,0,.18)}' +
-    '#cc-t:hover{background:#fff;color:#111}' +
-    '#cc-p{display:none;position:absolute;right:0;bottom:56px;width:min(340px,calc(100vw - 36px));background:#fafaf8;border:2px solid #111;border-radius:6px;box-shadow:0 12px 40px rgba(0,0,0,.2);overflow:hidden}' +
-    '#cc-h.open #cc-p{display:block}' +
-    '#cc-p header{background:#111;color:#fff;padding:14px 16px}#cc-p header b{display:block;font-size:16px}#cc-p header span{font-size:13px;opacity:.8}' +
-    '#cc-b{padding:14px 16px;max-height:46vh;overflow:auto}' +
-    '#cc-b .q{display:block;width:100%;text-align:left;background:#fff;border:1px solid #d9d9d3;border-radius:4px;padding:10px 12px;margin:0 0 8px;color:#111}' +
-    '#cc-b .q:hover,#cc-b .q:focus-visible{border-color:#111}' +
-    '#cc-b .a{background:#f0f0ec;border-left:3px solid #111;padding:10px 12px;margin:0 0 10px;font-size:14.5px}' +
-    '#cc-f{display:flex;gap:8px;padding:12px 16px;border-top:1px solid #e1e1dc;background:#fff}' +
-    '#cc-f a{flex:1;text-align:center;text-decoration:none;font-weight:700;padding:10px 8px;border:2px solid #111;border-radius:4px;color:#111;font-size:14px}' +
-    '#cc-f a.p{background:#111;color:#fff}' +
-    '@media (prefers-reduced-motion:no-preference){#cc-p{animation:ccin .18s ease-out}@keyframes ccin{from{opacity:0;transform:translateY(6px)}}}';
+    '#cc-t{background:#111;color:#fff;border:2px solid #111;border-radius:999px;padding:12px 20px;font-weight:700;box-shadow:0 6px 24px rgba(0,0,0,.18)}#cc-t:hover{background:#fff;color:#111}' +
+    '#cc-p{display:none;position:absolute;right:0;bottom:56px;width:min(350px,calc(100vw - 36px));background:#fafaf8;border:2px solid #111;border-radius:6px;box-shadow:0 12px 40px rgba(0,0,0,.2);overflow:hidden}#cc-h.open #cc-p{display:block}' +
+    '#cc-p header{background:#111;color:#fff;padding:12px 16px}#cc-p header b{display:block}#cc-p header span{font-size:13px;opacity:.8}' +
+    '#cc-l{padding:12px 14px;height:min(300px,42vh);overflow:auto;display:flex;flex-direction:column;gap:8px}' +
+    '.cm{max-width:88%;padding:9px 12px;border-radius:6px;font-size:14.5px;white-space:pre-wrap}.cm.b{background:#f0f0ec;border-left:3px solid #111;align-self:flex-start}.cm.u{background:#111;color:#fff;align-self:flex-end}' +
+    '#cc-c{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}#cc-c button{background:#fff;border:1px solid #111;border-radius:999px;padding:5px 11px;font-size:13px}' +
+    '#cc-i{display:flex;gap:6px;padding:10px 14px;border-top:1px solid #e1e1dc;background:#fff}#cc-i input{flex:1;min-width:0;border:1px solid #bbb;border-radius:4px;padding:9px;font:inherit}#cc-i button{background:#111;color:#fff;border:0;border-radius:4px;padding:0 14px;font-weight:700}' +
+    '#cc-f{display:flex;gap:6px;padding:0 14px 12px;background:#fff}#cc-f a{flex:1;text-align:center;text-decoration:none;font-weight:700;padding:8px 4px;border:2px solid #111;border-radius:4px;color:#111;font-size:13.5px}#cc-f a.p{background:#111;color:#fff}';
   var s = document.createElement('style'); s.textContent = css; document.head.appendChild(s);
   var h = document.createElement('div'); h.id = 'cc-h';
-  h.innerHTML = '<div id="cc-p" role="dialog" aria-label="Quick answers"><header><b>Quick answers</b><span>Or reach Evan directly. Replies are usually the same day.</span></header><div id="cc-b"></div><div id="cc-f"><a class="p" href="tel:+19547039683">Call Evan</a><a href="sms:+19547039683">Text</a><a href="#contact" id="cc-m">Free mockup</a></div><div style="padding:0 16px 14px;background:#fff"><button type="button" id="cc-ai" style="width:100%;padding:10px;border:2px dashed #111;background:#fff;border-radius:4px;font-weight:700">Ask anything (AI chat)</button></div></div><button id="cc-t" type="button" aria-expanded="false">Questions?</button>';
+  h.innerHTML = '<div id="cc-p" role="dialog" aria-label="Chat"><header><b>Ask a question</b><span>Instant answers. Not a person. Evan replies same day by call or text.</span></header><div id="cc-l" aria-live="polite"></div><div id="cc-c"></div><form id="cc-i"><input id="cc-q" type="text" placeholder="Type your question" aria-label="Type your question" autocomplete="off"><button>Ask</button></form><div id="cc-f"><a class="p" href="tel:+19547039683">Call Evan</a><a href="sms:+19547039683">Text</a><a href="#contact" id="cc-m">Free mockup</a></div></div><button id="cc-t" type="button" aria-expanded="false">Questions?</button>';
   document.body.appendChild(h);
-  var b = h.querySelector('#cc-b'), t = h.querySelector('#cc-t');
-  function list() {
-    b.innerHTML = '';
-    QA.forEach(function (x) {
-      var q = document.createElement('button'); q.type = 'button'; q.className = 'q'; q.textContent = x[0];
-      q.onclick = function () { b.innerHTML = ''; var a = document.createElement('div'); a.className = 'a'; a.textContent = x[1]; b.appendChild(a);
-        var back = document.createElement('button'); back.type = 'button'; back.className = 'q'; back.textContent = 'More questions'; back.onclick = list; b.appendChild(back); back.focus(); };
-      b.appendChild(q);
-    });
+  var L = h.querySelector('#cc-l'), t = h.querySelector('#cc-t'), q = h.querySelector('#cc-q'), C = h.querySelector('#cc-c');
+  function add(c, x) { var d = document.createElement('div'); d.className = 'cm ' + c; d.textContent = x; L.appendChild(d); L.scrollTop = L.scrollHeight; }
+  function ask(x) {
+    add('u', x);
+    setTimeout(function () { add('b', answer(x) || 'I do not have a good answer for that one. Text or call Evan at (954) 703-9683 and he will answer it himself, usually the same day.'); }, 350);
   }
-  list();
-  t.onclick = function () { var o = h.classList.toggle('open'); t.setAttribute('aria-expanded', o); t.textContent = o ? 'Close' : 'Questions?'; };
+  add('b', 'Hi. Ask me about prices, timing or what you get. I am an answer box, not a person.');
+  CHIPS.forEach(function (c) { var b = document.createElement('button'); b.type = 'button'; b.textContent = c; b.onclick = function () { ask(c); }; C.appendChild(b); });
+  h.querySelector('#cc-i').onsubmit = function (e) { e.preventDefault(); var v = q.value.trim(); if (v) { q.value = ''; ask(v); } };
+  t.onclick = function () { var o = h.classList.toggle('open'); t.setAttribute('aria-expanded', o); t.textContent = o ? 'Close' : 'Questions?'; if (o) q.focus(); };
   h.querySelector('#cc-m').onclick = function () { h.classList.remove('open'); t.textContent = 'Questions?'; };
-  var aiLoaded = false;
-  h.querySelector('#cc-ai').onclick = function () {
-    var btn = this; btn.textContent = 'Loading chat...';
-    function openIt() {
-      h.classList.remove('open'); t.textContent = 'Questions?'; h.style.display = 'none';
-      var n = 0, iv = setInterval(function () {
-        var c = document.querySelector('#my-chat-widget-container button, #my-chat-widget-container [class*="launcher"], #my-chat-widget-container [class*="bubble"]');
-        if (c) { c.click(); clearInterval(iv); } else if (++n > 40) { clearInterval(iv); h.style.display = ''; btn.textContent = 'Chat unavailable. Call or text Evan.'; }
-      }, 250);
-    }
-    if (aiLoaded) return openIt();
-    aiLoaded = true;
-    var d = document.createElement('div'); d.id = 'my-chat-widget-container'; document.body.appendChild(d);
-    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://storage.googleapis.com/mychatbot-widget-assets/v1/style.css'; document.head.appendChild(l);
-    var j = document.createElement('script'); j.src = 'https://storage.googleapis.com/mychatbot-widget-assets/v1/widget.js'; j.async = true;
-    j.onload = function () {
-      MyChatBot.mount('#my-chat-widget-container', { account_id: "9fd5c7e4-4a4f-44eb-ac74-d5fc33c3d401", widget_id: "main-site", api_url: 'https://api.mychatbot.app', assistant_name: "Ask Evan's site", color: "#141414", lang: 'en', ad_widget_title: '', ad_widget_description: '', ad_popup_messages: [] });
-      openIt();
-    };
-    j.onerror = function () { aiLoaded = false; btn.textContent = 'Chat unavailable. Call or text Evan.'; };
-    document.body.appendChild(j);
-  };
   addEventListener('keydown', function (e) { if (e.key === 'Escape' && h.classList.contains('open')) t.onclick(); });
 })();
