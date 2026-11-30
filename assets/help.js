@@ -24,7 +24,7 @@
     '@media (prefers-reduced-motion:no-preference){#cc-p{animation:ccin .18s ease-out}@keyframes ccin{from{opacity:0;transform:translateY(6px)}}}';
   var s = document.createElement('style'); s.textContent = css; document.head.appendChild(s);
   var h = document.createElement('div'); h.id = 'cc-h';
-  h.innerHTML = '<div id="cc-p" role="dialog" aria-label="Quick answers"><header><b>Quick answers</b><span>Or reach Evan directly. Replies are usually the same day.</span></header><div id="cc-b"></div><div id="cc-f"><a class="p" href="tel:+19547039683">Call Evan</a><a href="sms:+19547039683">Text</a><a href="#contact" id="cc-m">Free mockup</a></div></div><button id="cc-t" type="button" aria-expanded="false">Questions?</button>';
+  h.innerHTML = '<div id="cc-p" role="dialog" aria-label="Quick answers"><header><b>Quick answers</b><span>Or reach Evan directly. Replies are usually the same day.</span></header><div id="cc-b"></div><div id="cc-f"><a class="p" href="tel:+19547039683">Call Evan</a><a href="sms:+19547039683">Text</a><a href="#contact" id="cc-m">Free mockup</a></div><div style="padding:0 16px 14px;background:#fff"><button type="button" id="cc-ai" style="width:100%;padding:10px;border:2px dashed #111;background:#fff;border-radius:4px;font-weight:700">Ask anything (AI chat)</button></div></div><button id="cc-t" type="button" aria-expanded="false">Questions?</button>';
   document.body.appendChild(h);
   var b = h.querySelector('#cc-b'), t = h.querySelector('#cc-t');
   function list() {
@@ -39,5 +39,27 @@
   list();
   t.onclick = function () { var o = h.classList.toggle('open'); t.setAttribute('aria-expanded', o); t.textContent = o ? 'Close' : 'Questions?'; };
   h.querySelector('#cc-m').onclick = function () { h.classList.remove('open'); t.textContent = 'Questions?'; };
+  var aiLoaded = false;
+  h.querySelector('#cc-ai').onclick = function () {
+    var btn = this; btn.textContent = 'Loading chat...';
+    function openIt() {
+      h.classList.remove('open'); t.textContent = 'Questions?'; h.style.display = 'none';
+      var n = 0, iv = setInterval(function () {
+        var c = document.querySelector('#my-chat-widget-container button, #my-chat-widget-container [class*="launcher"], #my-chat-widget-container [class*="bubble"]');
+        if (c) { c.click(); clearInterval(iv); } else if (++n > 40) { clearInterval(iv); h.style.display = ''; btn.textContent = 'Chat unavailable. Call or text Evan.'; }
+      }, 250);
+    }
+    if (aiLoaded) return openIt();
+    aiLoaded = true;
+    var d = document.createElement('div'); d.id = 'my-chat-widget-container'; document.body.appendChild(d);
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://storage.googleapis.com/mychatbot-widget-assets/v1/style.css'; document.head.appendChild(l);
+    var j = document.createElement('script'); j.src = 'https://storage.googleapis.com/mychatbot-widget-assets/v1/widget.js'; j.async = true;
+    j.onload = function () {
+      MyChatBot.mount('#my-chat-widget-container', { account_id: "9fd5c7e4-4a4f-44eb-ac74-d5fc33c3d401", widget_id: "main-site", api_url: 'https://api.mychatbot.app', assistant_name: "Ask Evan's site", color: "#141414", lang: 'en', ad_widget_title: '', ad_widget_description: '', ad_popup_messages: [] });
+      openIt();
+    };
+    j.onerror = function () { aiLoaded = false; btn.textContent = 'Chat unavailable. Call or text Evan.'; };
+    document.body.appendChild(j);
+  };
   addEventListener('keydown', function (e) { if (e.key === 'Escape' && h.classList.contains('open')) t.onclick(); });
 })();
