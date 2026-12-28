@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lawn mowing price calculator for lawn crews | Clear Climb Web</title>
+  <meta name="description" content="Free lawn mowing price calculator for lawn care owners. Put in your crew, drive time and costs, and see what to charge per cut and what you really keep." />
+  <link rel="canonical" href="https://clearclimbweb.github.io/lawn-mowing-price-calculator.html" />
+  <link rel="icon" type="image/png" href="logo-mark.png" />
+  <meta property="og:title" content="What should you charge to mow that yard?" />
+  <meta property="og:description" content="Free price calculator for lawn care owners. Your crew, your drive time, your costs. No sign-up." />
+  <meta property="og:image" content="https://clearclimbweb.github.io/og-image.jpg?v=2" />
+  <link rel="stylesheet" href="page.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"Lawn mowing price calculator","url":"https://clearclimbweb.github.io/lawn-mowing-price-calculator.html","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Clear Climb Web","url":"https://clearclimbweb.github.io/"}}
+  </script>
+  <style>
+    .wrap.wide { max-width: 1040px; }
+    .lede { font-size: 1.2rem; color: #3a3d42; max-width: 56ch; margin: 14px 0 0; }
+    .calc { display: grid; grid-template-columns: 7fr 5fr; gap: 48px; margin-top: 40px; align-items: start; }
+    fieldset { border: 0; border-top: 1px solid var(--ink); padding: 0 0 20px; min-width: 0; }
+    legend { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 1.15rem; padding: 14px 0 0; float: left; width: 100%; }
+    legend + * { clear: both; }
+    .f { display: grid; grid-template-columns: 1fr 132px; gap: 4px 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+    .f label { font-weight: 600; line-height: 1.35; }
+    .f small { grid-column: 1; color: var(--muted); font-size: .9rem; line-height: 1.4; }
+    .in { grid-column: 2; grid-row: 1 / span 2; display: flex; align-items: center; border: 1px solid #85878b; border-radius: 6px; background: #fff; height: 48px; }
+    .in:focus-within { outline: 3px solid var(--ink); outline-offset: 2px; }
+    .in span { color: var(--muted); padding: 0 10px; font-size: .95rem; }
+    .in span + input { padding-left: 0; }
+    .in input { flex: 1; min-width: 0; width: 100%; height: 100%; border: 0; background: none; font: 600 1.05rem Figtree, Arial, sans-serif; color: var(--ink); padding: 0 0 0 12px; outline: 0; font-variant-numeric: tabular-nums; }
+    .ticket { position: sticky; top: 20px; background: #fff; border: 1px solid var(--ink); border-radius: 6px; padding: 24px; }
+    .ticket h2 { margin: 0; font-size: 1rem; }
+    .big { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(3.2rem, 2.4rem + 3vw, 4.6rem); line-height: 1; margin: 6px 0 4px; font-variant-numeric: tabular-nums; }
+    .sub { color: var(--muted); margin: 0 0 16px; font-size: .97rem; }
+    .ticket dl { border-top: 1px dashed #85878b; }
+    .ticket dl div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--rule); }
+    .ticket dt { color: #3a3d42; } .ticket dd { font-weight: 700; font-variant-numeric: tabular-nums; }
+    .ticket .total { border-bottom: 1px solid var(--ink); }
+    .now { margin: 16px 0 0; font-weight: 600; color: var(--ink); }
+    .err { margin: 0 0 12px; font-weight: 600; }
+    .copy { width: 100%; justify-content: center; border: 0; font: 700 1rem Figtree, Arial, sans-serif; cursor: pointer; margin-top: 18px; }
+    .copy:hover { background: #333; }
+    .how { margin-top: 56px; max-width: 65ch; }
+    .how ol { padding-left: 22px; } .how li { margin-bottom: 8px; color: #2b2e33; }
+    .bar { display: none; }
+    @media (max-width: 860px) {
+      main { padding-top: 32px; }
+      .calc { grid-template-columns: 1fr; gap: 28px; margin-top: 28px; }
+      .ticket { position: static; }
+      .bar { display: flex; position: sticky; bottom: 0; z-index: 3; justify-content: space-between; align-items: center; background: var(--ink); color: #fff; padding: 12px 20px; font-weight: 700; text-decoration: none; }
+      .bar b { font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+    }
+    @media (max-width: 420px) { .f { grid-template-columns: 1fr 116px; } }
+  </style>
+</head>
+<body>
+  <header><div class="wrap wide nav"><a class="brand" href="/"><img src="logo-mark.png" alt="" width="40" height="40" /><span>Clear <em>Climb</em> Web</span></a><a class="call" href="tel:+19547039683">(954) 703-9683</a></div></header>
+  <main><div class="wrap wide">
+    <h1>What should you charge to mow that yard?</h1>
+    <p class="lede">Put in your own crew, drive time and costs. You get a price per cut and what you keep after everybody is paid. Free, no sign-up.</p>
+    <form class="calc" id="calc" onsubmit="return false">
+      <div>
+        <fieldset><legend>This yard</legend>
+          <div class="f"><label for="onsite">Time on the property</label><small>Mow, trim, edge and blow</small><div class="in"><input id="onsite" type="number" inputmode="decimal" min="0" step="any" value="35" /><span>min</span></div></div>
+          <div class="f"><label for="drive">Drive time to get there</label><small>From the last stop, plus unloading</small><div class="in"><input id="drive" type="number" inputmode="decimal" min="0" step="any" value="10" /><span>min</span></div></div>
+          <div class="f"><label for="extra">Extra cost for this job</label><small>Dump fee or bags, if any</small><div class="in"><span>$</span><input id="extra" type="number" inputmode="decimal" min="0" step="any" value="0" /></div></div>
+        </fieldset>
+        <fieldset><legend>Your crew</legend>
+          <div class="f"><label for="crew">People on the crew</label><small>Count yourself</small><div class="in"><input id="crew" type="number" inputmode="numeric" min="1" step="1" value="2" /></div></div>
+          <div class="f"><label for="wage">Average pay per hour</label><small>Include what you pay yourself</small><div class="in"><span>$</span><input id="wage" type="number" inputmode="decimal" min="0" step="any" value="18" /></div></div>
+          <div class="f"><label for="burden">Payroll taxes and workers' comp</label><small>On top of pay. Your bookkeeper has the real number.</small><div class="in"><input id="burden" type="number" inputmode="decimal" min="0" step="any" value="15" /><span>%</span></div></div>
+        </fieldset>
+        <fieldset><legend>Running the business</legend>
+          <div class="f"><label for="equip">Gas and mower wear</label><small>Per hour on the property</small><div class="in"><span>$</span><input id="equip" type="number" inputmode="decimal" min="0" step="any" value="8" /></div></div>
+          <div class="f"><label for="overhead">Monthly bills</label><small>Truck, insurance, phone, storage, software</small><div class="in"><span>$</span><input id="overhead" type="number" inputmode="decimal" min="0" step="any" value="1500" /></div></div>
+          <div class="f"><label for="hours">Hours the crew is out each week</label><small>Mowing plus driving</small><div class="in"><input id="hours" type="number" inputmode="decimal" min="1" step="any" value="35" /><span>hrs</span></div></div>
+          <div class="f"><label for="margin">Profit you want to keep</label><small>After every cost, your own pay included</small><div class="in"><input id="margin" type="number" inputmode="decimal" min="0" max="90" step="any" value="20" /><span>%</span></div></div>
+        </fieldset>
+        <fieldset><legend>Check a price you already charge</legend>
+          <div class="f"><label for="current">What you charge now</label><small>Leave empty to skip</small><div class="in"><span>$</span><input id="current" type="number" inputmode="decimal" min="0" step="any" /></div></div>
+        </fieldset>
+        <p style="color:var(--muted);font-size:.95rem">The numbers filled in are examples to show how it works. They aren't industry averages, so change every one to yours.</p>
+      </div>
+      <div class="ticket" id="ticket">
+        <h2>Charge per cut</h2>
+        <p class="err" id="err" role="alert" hidden></p>
+        <p class="big" id="price">$0</p>
+        <p class="sub" id="exact"></p>
+        <dl>
+          <div><dt>Crew pay</dt><dd id="d-labor"></dd></div>
+          <div><dt>Gas and mower wear</dt><dd id="d-equip"></dd></div>
+          <div><dt>Share of monthly bills</dt><dd id="d-over"></dd></div>
+          <div><dt>Extra cost</dt><dd id="d-extra"></dd></div>
+          <div class="total"><dt>What the cut costs you</dt><dd id="d-cost"></dd></div>
+          <div><dt>What you keep</dt><dd id="d-profit"></dd></div>
+          <div><dt>Weekly customer, per month</dt><dd id="d-week"></dd></div>
+          <div><dt>Every two weeks, per month</dt><dd id="d-bi"></dd></div>
+        </dl>
+        <p class="now" id="now" aria-live="polite" hidden></p>
+        <button class="btn copy" id="copy" type="button">Copy link with my numbers</button>
+      </div>
+    </form>
+    <section class="how">
+      <h2>How the price is worked out</h2>
+      <ol>
+        <li>Crew pay: people, times hours on the property plus driving, times pay with payroll costs added.</li>
+        <li>Gas and mower wear: your hourly figure, times hours on the property.</li>
+        <li>Monthly bills: spread over the hours your crew is out in a month (weekly hours times 4.33).</li>
+        <li>Price: total cost divided by one minus your profit. A $40 cost at 20% profit is $50, because 20% of $50 is $10.</li>
+        <li>The big number is rounded up to the next dollar.</li>
+      </ol>
+      <p>Your numbers stay on your phone or computer. Nothing is sent to me. If you copy the link, your numbers are in that link, so share it with people you trust.</p>
+      <h2>Where the money usually leaks</h2>
+      <p>Change the drive time from 10 minutes to 25 and watch the price. With the example numbers, a yard across town costs you more than the same yard next door to a customer you already have. That's the case for filling in streets you already work.</p>
+      <div id="offer-link"><p>I also build websites for lawn care and landscaping companies. <a href="websites-for-landscapers.html">See what one looks like</a>.</p></div>
+    </section>
+  </div></main>
+  <a class="bar" href="#ticket"><span>Charge per cut</span><b id="bar"></b></a>
+  <footer><div class="wrap wide">© 2026 Clear Climb Web · <a href="/">Home</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></div></footer>
+  <script src="assets/mow-price.js"></script>
+</body>
+</html>
